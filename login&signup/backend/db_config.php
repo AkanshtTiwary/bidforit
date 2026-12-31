@@ -1,8 +1,11 @@
 <?php
-$host = 'localhost';
-$db   = 'auction_site';
-$user = 'root';
-$pass = '';
+$host = getenv('DB_HOST') ?: '127.0.0.1';
+$db = getenv('DB_NAME') ?: 'auction_site';
+$user = getenv('DB_USER');
+$pass = getenv('DB_PASSWORD');
+if (!$user || $pass === false || $pass === '') {
+    throw new RuntimeException('Set DB_USER and DB_PASSWORD before starting PHP.');
+}
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
